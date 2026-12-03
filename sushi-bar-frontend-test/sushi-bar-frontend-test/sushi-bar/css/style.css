@@ -349,28 +349,62 @@ body.hurt::after {
 /* ---------- Dashboard ---------- */
 /* Dashboard and leaderboard top bars only have the title and the links: title left, links right. */
 .page-dash .hud, .page-board .hud { grid-template-columns: 1fr auto; }
-.dash-page { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; display: grid; gap: 20px; }
-.dash-hero {
-  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-  background: var(--rice); border-radius: var(--radius-l); padding: 28px;
-  box-shadow: 0 18px 40px rgba(19, 85, 101, .2);
-}
-.dash-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--indigo); }
-.dash-subtitle { margin: 6px 0 0; color: var(--ink-soft); font-size: 1.05rem; }
-.dash-stats { margin: 0; }
-.dash-stats div { background: var(--rice); }
-.dash-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+.dash-page { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; display: grid; gap: 20px; }
+
+/* Welcome card */
+.dash-hero { background: var(--rice); border-radius: var(--radius-l); overflow: hidden; box-shadow: 0 18px 40px rgba(19, 85, 101, .22); }
+.dash-hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 32px 32px 8px; }
+.dash-hero-text { flex: 1 1 380px; min-width: 0; }
+.dash-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #E3F1F4; color: var(--sea-deep); font-weight: 800; font-size: .82rem; }
+.dash-title { margin: 12px 0 0; font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.05; color: var(--indigo); }
+.dash-subtitle { margin: 10px 0 22px; color: var(--ink-soft); font-size: 1.07rem; max-width: 36ch; }
+.dash-hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.dash-play { padding: 16px 36px; border-radius: 18px; font-size: 1.4rem; font-weight: 700; gap: 10px; box-shadow: 0 5px 0 var(--wasabi-dark); }
+.dash-link { font-weight: 800; color: var(--sea-deep); }
+
+/* Customers waiting at the counter */
+.dash-scene { flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; padding-top: 8px; }
+.dash-guest { display: grid; justify-items: center; gap: 4px; }
+.dash-bubble { position: relative; padding: 6px 12px; border-radius: 14px; background: #fff; font-size: 1.6rem; box-shadow: 0 6px 14px rgba(19, 85, 101, .18); }
+.dash-bubble::after { content: ''; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.dash-creature { font-size: 3.9rem; line-height: 1; margin-top: 6px; }
+
+/* Wooden conveyor belt */
+.dash-belt { background: var(--wood); box-shadow: inset 0 -8px 0 var(--wood-dark); padding: 12px 0 18px; overflow: hidden; }
+.dash-belt-track { display: flex; gap: 30px; width: max-content; padding-left: 28px; font-size: 2.1rem; animation: conveyor 30s linear infinite; }
+
+/* Stat cards */
+.dash-stats { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.dash-stat { display: flex; align-items: center; gap: 14px; background: var(--rice); border-radius: 20px; padding: 16px 18px; box-shadow: 0 8px 18px rgba(19, 85, 101, .12); }
+.dash-stat-icon { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
+.dash-stat-icon.is-gold { background: #FFF3D6; }
+.dash-stat-icon.is-sea { background: #E3F1F4; }
+.dash-stat-icon.is-green { background: #E5F3D8; }
+.dash-coin { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); box-shadow: inset -3px -3px 0 #C98E10; }
+.dash-stat dt { font-size: .82rem; font-weight: 700; color: var(--ink-soft); }
+.dash-stat-value { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1.1; }
+.dash-stat-note { margin: 2px 0 0; font-size: .82rem; color: var(--ink-soft); min-height: 1.2em; }
+
+/* How to play + Top chefs */
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
 .dash-card { background: var(--rice); border-radius: var(--radius-l); padding: 24px; }
-.dash-card-title { margin: 0 0 4px; font-family: var(--display); font-weight: 700; font-size: 1.35rem; color: var(--indigo); }
-.dash-card .keys-help { margin-bottom: 0; }
-.dash-top { list-style: none; margin: 12px 0 16px; padding: 0; display: grid; gap: 8px; counter-reset: rank; }
-.dash-top li {
-  counter-increment: rank; display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px; border-radius: 12px; background: #F4F8F7; font-weight: 700;
-}
-.dash-top li::before { content: '#' counter(rank); font-family: var(--display); color: var(--sea); min-width: 2ch; }
+.dash-card-title { margin: 0 0 14px; font-family: var(--display); font-weight: 700; font-size: 1.4rem; color: var(--indigo); }
+.dash-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dash-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.dash-step-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--indigo); color: #fff; display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: .88rem; }
+.dash-keys { font-size: .88rem; color: var(--ink-soft); margin: 16px 0 0; padding-top: 14px; border-top: 2px dashed #E1E8E6; }
+.dash-card-top { display: flex; flex-direction: column; }
+.dash-top { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.dash-top li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: #F4F8F7; font-weight: 700; }
 .dash-top li b { margin-left: auto; font-variant-numeric: tabular-nums; }
 .dash-top li.is-me { background: #E5F3D8; }
+.dash-you { font-size: .75rem; color: #2F5A12; }
+/* Gold, silver and bronze medals for the top 3 */
+.dash-medal { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); color: var(--ink); }
+.dash-medal.is-1 { background: var(--gold); box-shadow: inset -2px -2px 0 #C98E10; }
+.dash-medal.is-2 { background: #CBD5DA; box-shadow: inset -2px -2px 0 #9AA8AF; }
+.dash-medal.is-3 { background: #E3A673; box-shadow: inset -2px -2px 0 #B97A47; }
+.dash-full-board { margin-top: auto; align-self: flex-start; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1000px) {
@@ -381,7 +415,8 @@ body.hurt::after {
 @media (max-width: 760px) {
   .auth { grid-template-columns: 1fr; }
   .board { grid-template-columns: 1fr; }
-  .dash-grid { grid-template-columns: 1fr; }
+  .dash-hero-top { padding: 24px 20px 8px; }
+  .dash-creature { font-size: 3rem; }
   .seats { gap: 8px; }
   .bubble { min-width: 0; width: 100%; grid-template-columns: 1fr; text-align: center; }
   .bubble-dish { grid-row: auto; }
