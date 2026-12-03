@@ -22,42 +22,92 @@
   </header>
 
   <main class="dash-page">
-    <!-- Welcome + play button -->
+    <!-- Welcome card: text and Play button on the left, a little scene of the bar on the right -->
     <section class="dash-hero">
-      <div>
-        <h1 class="dash-title">Welcome back, <span id="welcome-name">chef</span>!</h1>
-        <p class="dash-subtitle">The sea creatures are getting hungry. Ready to open the bar?</p>
+      <div class="dash-hero-top">
+        <div class="dash-hero-text">
+          <span class="dash-badge">A day lasts 60 seconds</span>
+          <h1 class="dash-title">Welcome back,<br><span id="welcome-name">chef</span>!</h1>
+          <p id="dash-subtitle" class="dash-subtitle">The sea creatures are getting hungry.</p>
+          <div class="dash-hero-actions">
+            <a class="btn btn-primary dash-play" href="game.html">
+              <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 2l14 8-14 8z" fill="#fff"/></svg>
+              Play
+            </a>
+            <a class="dash-link" href="leaderboard.html">See who’s on top</a>
+          </div>
+        </div>
+
+        <!-- Three customers waiting at the counter (decoration only) -->
+        <div class="dash-scene" aria-hidden="true">
+          <div class="dash-guest"><div class="dash-bubble">🍣</div><div class="dash-creature">🐙</div></div>
+          <div class="dash-guest"><div class="dash-bubble">🍱</div><div class="dash-creature">🐢</div></div>
+          <div class="dash-guest"><div class="dash-bubble">🍙</div><div class="dash-creature">🦀</div></div>
+        </div>
       </div>
-      <a class="btn btn-primary btn-big" href="game.html">Play</a>
+
+      <!-- Wooden conveyor belt with dishes (decoration only) -->
+      <div class="dash-belt" aria-hidden="true">
+        <div class="dash-belt-track">
+          <span>🍣</span><span>🍙</span><span>🍳</span><span>🍱</span><span>🥒</span>
+          <span>🍣</span><span>🍙</span><span>🍳</span><span>🍱</span><span>🥒</span>
+          <span>🍣</span><span>🍙</span><span>🍳</span><span>🍱</span><span>🥒</span>
+          <span>🍣</span><span>🍙</span><span>🍳</span><span>🍱</span><span>🥒</span>
+        </div>
+      </div>
     </section>
 
-    <!-- The player's saved progress -->
-    <dl class="stats dash-stats">
-      <div><dt>Total coins</dt><dd id="dash-coins">…</dd></div>
-      <div><dt>Best day reached</dt><dd id="dash-best-day">…</dd></div>
-      <div><dt>Leaderboard rank</dt><dd id="dash-rank">…</dd></div>
+    <!-- The player's saved progress (filled in by dashboard-page.js) -->
+    <dl class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-icon is-gold" aria-hidden="true"><i class="dash-coin"></i></div>
+        <div>
+          <dt>Total coins</dt>
+          <dd id="dash-coins" class="dash-stat-value">…</dd>
+          <dd class="dash-stat-note">Kept for your next game</dd>
+        </div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-icon is-sea" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F7A8C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </div>
+        <div>
+          <dt>Best day reached</dt>
+          <dd id="dash-best-day" class="dash-stat-value">…</dd>
+          <dd id="dash-best-note" class="dash-stat-note"></dd>
+        </div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-icon is-green" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4E7E25" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg>
+        </div>
+        <div>
+          <dt>Leaderboard rank</dt>
+          <dd id="dash-rank" class="dash-stat-value">…</dd>
+          <dd id="dash-rank-note" class="dash-stat-note"></dd>
+        </div>
+      </div>
     </dl>
 
     <div class="dash-grid">
       <!-- How to play -->
       <section class="dash-card">
         <h2 class="dash-card-title">How to play</h2>
-        <ol class="how-to">
-          <li>A <b>day</b> lasts 60 seconds. Each day starts with 3 hearts and a fish crate to count.</li>
-          <li>Read a customer’s order, tap the ingredients, then press Serve.</li>
-          <li>Wrong dishes and customers who give up waiting cost a heart. 0 hearts = game over.</li>
-          <li>Every new day is harder: customers wait less, come faster, and order bigger dishes.</li>
-          <li>Your coins are saved to your account and kept for your next game.</li>
+        <ol class="dash-steps">
+          <li><span class="dash-step-num">1</span><span>A <b>day</b> lasts 60 seconds. You start with 3 hearts and a fish crate to count.</span></li>
+          <li><span class="dash-step-num">2</span><span>Read the order, tap the ingredients, then press <b>Serve</b>.</span></li>
+          <li><span class="dash-step-num">3</span><span>Wrong dishes and customers who give up cost a heart. 0 hearts = game over.</span></li>
+          <li><span class="dash-step-num">4</span><span>Each new day is harder: less patience, more customers, bigger dishes.</span></li>
         </ol>
-        <p class="keys-help">Keys: <span class="key">1</span>–<span class="key">5</span> ingredients · <span class="key">Q</span> <span class="key">W</span> <span class="key">E</span> serve · <span class="key">X</span> clear</p>
+        <p class="dash-keys">Keys: <span class="key">1</span>–<span class="key">5</span> ingredients · <span class="key">Q</span> <span class="key">W</span> <span class="key">E</span> serve · <span class="key">X</span> clear</p>
       </section>
 
-      <!-- Top 3 players -->
-      <section class="dash-card">
+      <!-- Top 3 players (filled in by dashboard-page.js) -->
+      <section class="dash-card dash-card-top">
         <h2 class="dash-card-title">Top chefs</h2>
         <p id="dash-top-status" class="board-status">Loading…</p>
         <ol id="dash-top" class="dash-top"></ol>
-        <a class="btn btn-sea btn-small" href="leaderboard.html">See the full leaderboard</a>
+        <a class="btn btn-sea btn-small dash-full-board" href="leaderboard.html">See the full leaderboard</a>
       </section>
     </div>
   </main>
