@@ -22,9 +22,11 @@ CIS045-3 Distributed Service Architectures coursework. A browser game (HTML, CSS
 | `js/game-main.js` | Starts the game page and connects the parts |
 | `js/auth-page.js`, `js/leaderboard-page.js` | Login page, leaderboard page |
 | `dashboard.html`, `js/dashboard-page.js` | Home page after login: coins, best day, rank, top 3, Play button |
+| `js/theme.js`, `css/night.css` | Day / night mode: Auto (from the Open-Meteo API), Day or Night button on every page |
 | `api/common.php` | Session, database connection, helpers (used by every PHP file) |
 | `api/signup.php`, `login.php`, `logout.php`, `me.php` | Accounts and sessions |
 | `api/fish_puzzle.php`, `fish_answer.php` | Calls the Fish API, checks answers |
+| `api/daylight.php` | Calls the Open-Meteo API: is the sun up at the player's location? |
 | `api/save_progress.php`, `leaderboard.php` | Saved coins per player, leaderboard |
 | `api/database.sql` / `api/upgrade.sql` | Create the database / upgrade an older one |
 
@@ -34,5 +36,7 @@ CIS045-3 Distributed Service Architectures coursework. A browser game (HTML, CSS
 ## References
 - Code generated with Claude (Anthropic), November 2026, then simplified with Claude and reviewed by me. Marked at the top of each file.
 - Fish Game API by Marc Conrad: https://marcconrad.com/uob/fish/doc.php
+- Open-Meteo weather API (free, no key): https://open-meteo.com/en/docs
+- Night Market design: made with Claude (Anthropic), December 2026.
 - `api/cacert.pem`: trusted certificate list from https://curl.se/docs/caextract.html
 - Fonts: Fredoka and Nunito, Google Fonts (SIL Open Font License).
