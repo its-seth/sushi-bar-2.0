@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seaside Sushi Bar · Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-dash">
+  <header class="shop-top">
+    <div class="noren" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="hud">
+      <div class="hud-brand">Seaside Sushi Bar</div>
+      <div class="hud-actions">
+        <a class="btn btn-small btn-quiet" href="leaderboard.html">Leaderboard</a>
+        <span class="hud-user"><span id="username"></span><button id="logout-btn" class="link-btn" type="button">Log out</button></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-page">
+    <!-- Welcome + play button -->
+    <section class="dash-hero">
+      <div>
+        <h1 class="dash-title">Welcome back, <span id="welcome-name">chef</span>!</h1>
+        <p class="dash-subtitle">The sea creatures are getting hungry. Ready to open the bar?</p>
+      </div>
+      <a class="btn btn-primary btn-big" href="game.html">Play</a>
+    </section>
+
+    <!-- The player's saved progress -->
+    <dl class="stats dash-stats">
+      <div><dt>Total coins</dt><dd id="dash-coins">…</dd></div>
+      <div><dt>Best day reached</dt><dd id="dash-best-day">…</dd></div>
+      <div><dt>Leaderboard rank</dt><dd id="dash-rank">…</dd></div>
+    </dl>
+
+    <div class="dash-grid">
+      <!-- How to play -->
+      <section class="dash-card">
+        <h2 class="dash-card-title">How to play</h2>
+        <ol class="how-to">
+          <li>A <b>day</b> lasts 60 seconds. Each day starts with 3 hearts and a fish crate to count.</li>
+          <li>Read a customer’s order, tap the ingredients, then press Serve.</li>
+          <li>Wrong dishes and customers who give up waiting cost a heart. 0 hearts = game over.</li>
+          <li>Every new day is harder: customers wait less, come faster, and order bigger dishes.</li>
+          <li>Your coins are saved to your account and kept for your next game.</li>
+        </ol>
+        <p class="keys-help">Keys: <span class="key">1</span>–<span class="key">5</span> ingredients · <span class="key">Q</span> <span class="key">W</span> <span class="key">E</span> serve · <span class="key">X</span> clear</p>
+      </section>
+
+      <!-- Top 3 players -->
+      <section class="dash-card">
+        <h2 class="dash-card-title">Top chefs</h2>
+        <p id="dash-top-status" class="board-status">Loading…</p>
+        <ol id="dash-top" class="dash-top"></ol>
+        <a class="btn btn-sea btn-small" href="leaderboard.html">See the full leaderboard</a>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/dashboard-page.js"></script>
+</body>
+</html>
