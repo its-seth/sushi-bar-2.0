@@ -406,10 +406,16 @@ body.hurt::after {
 .dash-medal.is-3 { background: #E3A673; box-shadow: inset -2px -2px 0 #B97A47; }
 .dash-full-board { margin-top: auto; align-self: flex-start; }
 
+/* ---------- Day / night button (js/theme.js fills in its text) ---------- */
+.theme-btn { white-space: nowrap; min-width: 5.5em; }
+.theme-btn-floating { position: fixed; top: 14px; right: 14px; z-index: 20; }
+
 /* ---------- Smaller screens ---------- */
-@media (max-width: 1000px) {
+@media (max-width: 1120px) {
   .hud { grid-template-columns: 1fr auto; }
   .hud-day { grid-column: 1 / -1; order: 3; }
+}
+@media (max-width: 1000px) {
   .kitchen { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
@@ -422,6 +428,10 @@ body.hurt::after {
   .bubble-dish { grid-row: auto; }
   .creature { font-size: 3rem; }
   .hud-actions .btn-quiet, .hud-brand { display: none; }
+  .page-game .hud { grid-template-columns: 1fr; gap: 8px; } /* game top bar: one row each for stats, buttons, clock */
+  .hud-actions, .hud-day { flex-wrap: wrap; }
+  .hud-actions .theme-btn { display: inline-flex; min-width: 0; } /* keep the day/night button, icon only */
+  .theme-btn-text { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
