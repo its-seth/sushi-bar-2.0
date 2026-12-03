@@ -6,8 +6,11 @@
   <title>Seaside Sushi Bar · Leaderboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/night.css">
+  <!-- Show night mode straight away if it was on last time (js/theme.js then checks again) -->
+  <script>try { if (localStorage.getItem('theme-now') === 'night') document.documentElement.classList.add('night'); } catch (e) {}</script>
 </head>
 <body class="page-board">
   <header class="shop-top">
@@ -15,6 +18,7 @@
     <div class="hud">
       <div class="hud-brand">Seaside Sushi Bar</div>
       <div class="hud-actions">
+        <button id="theme-btn" class="btn btn-small btn-quiet theme-btn" type="button">Auto</button>
         <a class="btn btn-small btn-quiet" href="dashboard.html">Dashboard</a>
         <a class="btn btn-small" href="game.html">Play</a>
         <button id="logout-btn" class="link-btn" type="button">Log out</button>
@@ -29,6 +33,7 @@
       <tbody id="board-body"></tbody>
     </table>
   </main>
+  <script type="module" src="js/theme.js"></script>
   <script type="module" src="js/leaderboard-page.js"></script>
 </body>
 </html>
