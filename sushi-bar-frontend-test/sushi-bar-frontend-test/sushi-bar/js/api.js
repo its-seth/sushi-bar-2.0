@@ -39,3 +39,5 @@ export function getPuzzle()                      { return request('fish_puzzle.p
 export function checkAnswer(puzzleId, choice)    { return request('fish_answer.php', { puzzleId, choice }); }
 export function saveProgress(coins, day)         { return request('save_progress.php', { coins, day }); }
 export function getLeaderboard()                 { return request('leaderboard.php'); }
+// Is the sun up at this location? Rounded to 2 decimals (about 1 km) so we never send an exact address.
+export function getDaylight(lat, lon)             { return request(`daylight.php?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`); }
